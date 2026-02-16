@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mon-app-argo
+  namespace: mon-app-argo  # ← Le namespace sera créé par ArgoCD si tu actives l'option
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mon-app-argo
+  template:
+    metadata:
+      labels:
+        app: mon-app-argo
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.21
+        ports:
+        - containerPort: 80
